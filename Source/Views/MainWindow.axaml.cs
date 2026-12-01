@@ -228,6 +228,10 @@ namespace S6Patcher.Source.Views
                 Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbScriptBugFixes")); // Should always be applied
                 Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbLimitedEdition")); // Same here
             }
+            if (MainPatcher.GlobalID == execID.OV)
+            {
+                Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbResolution")); // Should always be applied
+            }
 
             Features.ForEach(Element => Logger.Instance.Log("Selected Feature: " + Element));
             return Features;

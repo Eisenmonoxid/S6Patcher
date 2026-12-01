@@ -38,7 +38,9 @@ namespace S6Patcher.Source.Utilities
         {
             lock (Lock)
             {
-                Writer?.WriteLine(DateTime.Now.ToString("HH:mm:ss") + " - " + Caller + "(): " + Message);
+                string Output = Caller + "(): " + Message;
+                Console.WriteLine(Output);
+                Writer?.WriteLine(DateTime.Now.ToString("HH:mm:ss") + " - " + Output);
                 Writer?.Flush();
             }
         }

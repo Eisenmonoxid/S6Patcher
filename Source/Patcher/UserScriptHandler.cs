@@ -12,7 +12,7 @@ namespace S6Patcher.Source.Patcher
     {
         // <Documents>/THE SETTLERS - Rise of an Empire/Script/UserScriptGlobal.lua && UserScriptLocal.lua are ...
         // ... always loaded by the game when a map is started!
-        // EMXBinData.s6patcher is the minified and precompiled MainMenuUserScript.lua
+        // All three installed scripts are precompiled Lua 5.1 bytecode.
 
         private UserScriptHandler() {}
         public static UserScriptHandler Instance {get;} = new();

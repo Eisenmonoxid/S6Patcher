@@ -108,6 +108,19 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <PropertyGroup>
+    <Lua51Executable Condition="'$(Lua51Executable)' == ''">lua5.1</Lua51Executable>
+    <CompileUserScriptsEnabled Condition="'$(CompileUserScriptsEnabled)' == ''">true</CompileUserScriptsEnabled>
+  </PropertyGroup>
+
+  <Target Name="CompileUserScripts"
+          BeforeTargets="PrepareResourceNames"
+          Inputs="Build/CompileUserScripts.lua;Resources/Scripts/MainMenuUserScript.lua;Resources/Scripts/UserScriptGlobalRaw.lua;Resources/Scripts/UserScriptLocalRaw.lua"
+          Outputs="Resources/Scripts/EMXBinData.s6patcher;Resources/Scripts/UserScriptGlobal.lua;Resources/Scripts/UserScriptLocal.lua"
+          Condition="'$(CompileUserScriptsEnabled)' == 'true'">
+    <Exec Command="&quot;$(Lua51Executable)&quot; &quot;Build/CompileUserScripts.lua&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
   <ItemGroup>
     <Compile Remove="Source\Archive\obj\**" />
     <Content Remove="Source\Archive\obj\**" />

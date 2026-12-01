@@ -36,10 +36,13 @@ The S6Patcher features a simple [Modloader](https://github.com/Eisenmonoxid/S6Pa
 
 ## Tech
 - The S6Patcher modifies data in the game and/or editor executable. A backup of the executable is created beforehand and can be restored from the application.
-- A new folder `Script` in `<Documents>\THE SETTLERS - Rise of an Empire\` and three lua script files `"UserScriptGlobal.lua"`, `"UserScriptLocal.lua"` and `"EMXBinData.s6patcher"` in said folder are created.  
+- A new folder `Script` in `<Documents>\THE SETTLERS - Rise of an Empire\` and three precompiled Lua script files `"UserScriptGlobal.lua"`, `"UserScriptLocal.lua"` and `"EMXBinData.s6patcher"` in said folder are created.
 - The configuration file `<Documents>\THE SETTLERS - Rise of an Empire\Config\Options.ini` is extended with a new section `[S6Patcher]`, where some necessary configuration values are stored.
 - The application creates a new folder `modloader` in the game installation path where modded files can be stored.  
 
 ## Contribution
 In case you want to contribute your own features and/or fixes to the project, feel free to fork the repository and create a pull request.   
 **Important:** Everything contributed to the project must either be created by yourself or approved by the original author(s).
+
+### Building
+Builds regenerate all three precompiled scripts from `MainMenuUserScript.lua`, `UserScriptGlobalRaw.lua` and `UserScriptLocalRaw.lua`. Local builds require a 32-bit Lua 5.1 interpreter available as `lua5.1`, or a custom executable passed with `-p:Lua51Executable=...`.

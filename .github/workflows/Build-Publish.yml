@@ -10,9 +10,35 @@ permissions:
   contents: write
 
 jobs:
+  compile-user-scripts:
+    name: Compile game scripts
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install 32-bit Lua 5.1
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install --yes lua5.1:i386
+
+      - name: Compile Lua bytecode
+        run: lua5.1 Build/CompileUserScripts.lua
+
+      - name: Upload compiled scripts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: CompiledScripts
+          path: |
+            Resources/Scripts/EMXBinData.s6patcher
+            Resources/Scripts/UserScriptGlobal.lua
+            Resources/Scripts/UserScriptLocal.lua
+
   build:
     name: Build for ${{ matrix.displayName }}
     runs-on: ${{ matrix.os }}
+    needs: compile-user-scripts
 
     strategy:
       fail-fast: false
@@ -32,6 +58,12 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
+      - name: Download Lua bytecode
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: CompiledScripts
+          path: Resources/Scripts
+
       - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 11.0.x
@@ -42,6 +74,7 @@ jobs:
           -c Release
           -r ${{ matrix.runtime }}
           -o publish/${{ matrix.displayName }}
+          -p:CompileUserScriptsEnabled=false
           -p:DebugType=None
           -p:DebugSymbols=false
           -p:StripSymbols=true

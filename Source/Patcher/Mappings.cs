@@ -18,6 +18,7 @@ namespace S6Patcher.Source.Patcher
             {"cbAllEntities",       "AET"},
             {"cbScriptBugFixes",    "SBF"},
             {"cbLimitedEdition",    "LME"},
+            {"cbResolution",        "RES"},
         };
 
         public Dictionary<uint, byte[]> GetMapping(List<string> Features)

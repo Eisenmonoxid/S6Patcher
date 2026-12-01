@@ -181,34 +181,6 @@ Framework.GetProgramVersion = function()
 	return S6Patcher.GetProgramVersion() .. S6Patcher.Version;
 end
 -- ************************************************************************************************************************************************************* --
--- Make 2K (2560x1440) and 4K (3840x2160) resolutions available in the original release																			 --
--- ************************************************************************************************************************************************************* --
-S6Patcher.Resolution = {};
-S6Patcher.Resolution.LastResolutionIndex = 0;
-S6Patcher.Resolution.WQHD = tostring(2560 .. " x " .. 1440 .. " (" .. 32 .." bit)");
-S6Patcher.Resolution.UHD = tostring(3840 .. " x " .. 2160 .. " (" .. 32 .." bit)");
-
-if S6Patcher.Resolution.GetResolutionNames == nil then
-	S6Patcher.Resolution.GetResolutionNames = DisplayOptions.GetResolutionNames;
-end
-DisplayOptions.GetResolutionNames = function(_index)
-	local ReturnState, Name = S6Patcher.Resolution.GetResolutionNames(_index);
-	if Network.IsNATReady ~= nil then -- Not necessary in History Edition
-		return ReturnState, Name;
-	end
-
-	if ReturnState ~= 1 then
-		if _index <= (S6Patcher.Resolution.LastResolutionIndex + 2) then
-			return 1, ((S6Patcher.Resolution.LastResolutionIndex + 1 == _index) and S6Patcher.Resolution.WQHD or S6Patcher.Resolution.UHD);
-		else
-			return ReturnState, Name;
-		end
-	else
-		S6Patcher.Resolution.LastResolutionIndex = _index;
-		return ReturnState, Name;
-	end
-end
--- ************************************************************************************************************************************************************* --
 -- Sliderfix: Now correctly read from the Options.ini file and add new checkbox to start the game in window mode												 --
 -- ************************************************************************************************************************************************************* --
 g_GameOptions.OnShow = function()
