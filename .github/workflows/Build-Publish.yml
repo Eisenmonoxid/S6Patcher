@@ -117,7 +117,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "publish/${{ matrix.displayName }}/Licenses"
-          cp Licenses/. "publish/${{ matrix.displayName }}/Licenses/"
+          cp -R Licenses/. "publish/${{ matrix.displayName }}/Licenses/"
           cp LICENSE.txt "publish/${{ matrix.displayName }}/Licenses/S6Patcher.txt"
 
       - name: Create ZIP (Windows)
