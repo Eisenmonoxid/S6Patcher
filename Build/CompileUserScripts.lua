@@ -8,11 +8,6 @@ local Scripts = {
 		ChunkName = "EMXBinData.s6patcher"
 	},
 	{
-		SourcePath = "Resources/Scripts/UserScriptGlobalRaw.lua",
-		OutputPath = "Resources/Scripts/UserScriptGlobal.lua",
-		ChunkName = "UserScriptGlobal.lua"
-	},
-	{
 		SourcePath = "Resources/Scripts/UserScriptLocalRaw.lua",
 		OutputPath = "Resources/Scripts/UserScriptLocal.lua",
 		ChunkName = "UserScriptLocal.lua"

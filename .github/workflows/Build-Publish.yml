@@ -32,7 +32,6 @@ jobs:
           name: CompiledScripts
           path: |
             Resources/Scripts/EMXBinData.s6patcher
-            Resources/Scripts/UserScriptGlobal.lua
             Resources/Scripts/UserScriptLocal.lua
 
   build:
@@ -63,6 +62,18 @@ jobs:
         with:
           name: CompiledScripts
           path: Resources/Scripts
+
+      - name: Verify downloaded Lua bytecode
+        shell: bash
+        run: |
+          expected_header=1b4c75615100010404040800
+          for script in EMXBinData.s6patcher UserScriptLocal.lua; do
+            actual_header=$(od -An -tx1 -N12 "Resources/Scripts/$script" | tr -d ' \n')
+            if [ "$actual_header" != "$expected_header" ]; then
+              echo "Invalid or missing Lua 5.1 bytecode: $script" >&2
+              exit 1
+            fi
+          done
 
       - uses: actions/setup-dotnet@v6.1.0
         with:
@@ -152,7 +163,7 @@ jobs:
           echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
       - name: Create Release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ steps.version.outputs.version }}
