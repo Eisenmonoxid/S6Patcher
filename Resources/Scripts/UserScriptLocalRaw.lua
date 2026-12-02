@@ -1,6 +1,9 @@
 -- UserScriptLocal by Eisenmonoxid - S6Patcher --
 -- Find latest S6Patcher version here: https://github.com/Eisenmonoxid/S6Patcher
 S6Patcher = S6Patcher or {};
+do
+	Framework.WriteToLog("S6Patcher: Loaded local UserScript with version: " + S6Patcher.Version);
+end
 S6Patcher.Options = {"ExtendedKnightSelection", "SpecialKnightsAvailable", "UseSingleStop", "UseDowngrade",
 	"UseMilitaryRelease", "DayNightCycle", "FeaturesInUsermaps"};
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------

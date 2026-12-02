@@ -1,6 +1,9 @@
 -- UserScriptGlobal by Eisenmonoxid - S6Patcher --
 -- Find latest S6Patcher version here: https://github.com/Eisenmonoxid/S6Patcher
 S6Patcher = S6Patcher or {};
+do
+	Framework.WriteToLog("S6Patcher: Loaded global UserScript with version: " + S6Patcher.Version);
+end
 -- ************************************************************************************************************************************************************* --
 -- Add salt and dye to city storehouse slots																					 								 --
 -- ************************************************************************************************************************************************************* --
