@@ -18,7 +18,6 @@
     <Version>9.1</Version>
     <Authors>Eisenmonoxid</Authors>
     <Product>github.com/Eisenmonoxid/S6Patcher</Product>
-    <Description>An unofficial, simple application that fixes some bugs and adds new features in the various editions of "The Settlers 6 - Rise of an Empire".</Description>
     <RepositoryUrl>github.com/Eisenmonoxid/S6Patcher</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
@@ -72,11 +71,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.2.0" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
-    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.0" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />
     <PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
     <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
   </ItemGroup>
@@ -106,18 +105,6 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
-
-  <PropertyGroup>
-    <Lua51Executable Condition="'$(Lua51Executable)' == ''">lua5.1</Lua51Executable>
-    <CompileUserScriptsEnabled Condition="'$(CompileUserScriptsEnabled)' == ''">true</CompileUserScriptsEnabled>
-  </PropertyGroup>
-
-  <Target Name="CompileUserScripts" BeforeTargets="PrepareResourceNames"
-          Inputs="Resources/Scripts/MainMenuUserScript.lua;Resources/Scripts/UserScriptLocalRaw.lua"
-          Outputs="Resources/Scripts/EMXBinData.s6patcher;Resources/Scripts/UserScriptLocal.lua"
-          Condition="'$(CompileUserScriptsEnabled)' == 'true'">
-    <Exec Command="&quot;$(Lua51Executable)&quot; &quot;Build/CompileUserScripts.lua&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
-  </Target>
 
   <ItemGroup>
     <Compile Remove="Source\Archive\obj\**" />

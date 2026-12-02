@@ -26,7 +26,7 @@ for _, Script in ipairs(Scripts) do
 	local Bytecode = string.dump(Chunk)
 	assert(
 		string.sub(Bytecode, 1, #ExpectedHeader) == ExpectedHeader,
-		"32-bit Lua 5.1 is required to compile " .. Script.OutputPath
+		"Lua 5.1 configured for 4-byte size_t is required to compile " .. Script.OutputPath
 	)
 
 	local OutputFile = assert(io.open(Script.OutputPath, "wb"))

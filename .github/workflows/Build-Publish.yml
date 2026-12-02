@@ -85,7 +85,6 @@ jobs:
           -c Release
           -r ${{ matrix.runtime }}
           -o publish/${{ matrix.displayName }}
-          -p:CompileUserScriptsEnabled=false
           -p:DebugType=None
           -p:DebugSymbols=false
           -p:StripSymbols=true

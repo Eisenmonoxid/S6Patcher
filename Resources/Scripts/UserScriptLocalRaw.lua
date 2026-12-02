@@ -956,6 +956,7 @@ S6Patcher.FPSMode.Disable = function()
 
 	Game.GameTimeSetFactor(S6Patcher.FPSMode.PlayerID, 1);
 	Camera.SwitchCameraBehaviour(0);
+	Mouse.CursorShow();
 end
 
 S6Patcher.FPSMode.Enable = function()
@@ -997,6 +998,12 @@ S6Patcher.FPSMode.Enable = function()
     GUI.EnableBattleSignals(false);
 
 	Game.GameTimeSetFactor(FPS.PlayerID, 1);
+	Mouse.CursorHide();
+
+	local ScreenWidth, ScreenHeight = GUI.GetScreenSize();
+	FPS.MouseCenterX = math.floor(ScreenWidth / 2);
+	FPS.MouseCenterY = math.floor(ScreenHeight / 2);
+	Mouse.CursorSet(FPS.MouseCenterX, FPS.MouseCenterY);
 
 	local Increase = S6Patcher.GetLocalizedText("Increase");
 	local Decrease = S6Patcher.GetLocalizedText("Decrease");

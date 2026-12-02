@@ -11,9 +11,7 @@ namespace S6Patcher.Source.Patcher
     public sealed class UserScriptHandler
     {
         // <Documents>/THE SETTLERS - Rise of an Empire/Script/UserScriptGlobal.lua && UserScriptLocal.lua are ...
-        // ... always loaded by the game when a map is started!
-        // All three installed scripts are precompiled Lua 5.1 bytecode.
-
+        // always loaded by the game when a map is started!
         private UserScriptHandler() {}
         public static UserScriptHandler Instance {get;} = new();
 
