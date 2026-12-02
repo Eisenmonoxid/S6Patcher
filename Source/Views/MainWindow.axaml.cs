@@ -233,6 +233,10 @@ namespace S6Patcher.Source.Views
             {
                 Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbResolution")); // Should always be applied
             }
+            if (MainPatcher.GlobalID == execID.HE_STEAM || MainPatcher.GlobalID == execID.HE_UBISOFT)
+            {
+                Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbRelocFix")); // Should always be applied
+            }
 
             Features.ForEach(Element => Logger.Instance.Log("Selected Feature: " + Element));
             return Features;
@@ -270,6 +274,10 @@ namespace S6Patcher.Source.Views
             if (cbFolderPath.IsChecked == true && !string.IsNullOrEmpty(txtFolderPath.Text))
             {
                 MainPatcher.SetDocumentsFolderPath(txtFolderPath.Text);
+            }
+            if (MainPatcher.GlobalID != execID.ED)
+            {
+                MainPatcher.SetVersionInformation(Utility.GetApplicationVersion()[..3]);
             }
 
             await Completed;

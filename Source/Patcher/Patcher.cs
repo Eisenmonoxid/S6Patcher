@@ -131,6 +131,7 @@ namespace S6Patcher.Source.Patcher
             await GlobalMod.Create(UseBugfixMod, UseGameplayModification);
         }
 
+        public void SetVersionInformation(string Version) => WriteMappingToFile(GlobalMappings.GetVersionMapping(Version));
         public void SetLargeAddressAwareFlag() => UpdatePEHeaderValues(0x20, 0x12, true);
         private void UpdatePEHeaderValues(short Mask, Int32 Offset, bool Enable)
         {
@@ -170,7 +171,6 @@ namespace S6Patcher.Source.Patcher
                 SetEntryInOptionsFile(Element.Key, Element.Value);
             }
 
-            IOFileHandler.Instance.UpdateEntryInOptionsFile("[S6Patcher]", "Version", " - S6Patcher v" + Utility.GetApplicationVersion()[..3]);
             await UserScriptHandler.Instance.CreateUserScriptFiles();
         }
 

@@ -20,6 +20,7 @@ namespace S6Patcher.Source.Patcher
             {"cbLimitedEdition",    "LME"},
             {"cbResolution",        "RES"},
             {"cbCursorFixes",       "CUR"},
+            {"cbRelocFix",          "ASL"},
         };
 
         public Dictionary<uint, byte[]> GetMapping(List<string> Features)
@@ -30,6 +31,16 @@ namespace S6Patcher.Source.Patcher
                 Mapping = Mapping.Union(_Parser.ParseBinaryWrapper(_ID, Feature)).ToDictionary(K => K.Key, V => V.Value);
             }
 
+            return Mapping;
+        }
+
+        public Dictionary<uint, byte[]> GetVersionMapping(string Version)
+        {
+            Dictionary<uint, byte[]> Mapping = _Parser.ParseBinaryWrapper(_ID, "VER");
+            byte[] VersionBytes = Encoding.ASCII.GetBytes(Version + "\0");
+            byte[] Placeholder = [0xCC, 0xCC, 0xCC, 0xCC];
+            KeyValuePair<uint, byte[]> VersionEntry = Mapping.FirstOrDefault(Element => Element.Value.SequenceEqual(Placeholder));
+            Mapping[VersionEntry.Key] = VersionBytes;
             return Mapping;
         }
         

@@ -1,7 +1,6 @@
 -- MainMenuUserScript by Eisenmonoxid - S6Patcher --
 -- Find latest S6Patcher version here: https://github.com/Eisenmonoxid/S6Patcher
 S6Patcher = S6Patcher or {};
-S6Patcher.Version = Options.GetStringValue("S6Patcher", "Version");
 -- ************************************************************************************************************************************************************* --
 -- Extended Knight Selection and Special Knights 																												 --
 -- ************************************************************************************************************************************************************* --
@@ -178,7 +177,7 @@ if S6Patcher.GetProgramVersion == nil then
 	S6Patcher.GetProgramVersion = Framework.GetProgramVersion;
 end
 Framework.GetProgramVersion = function()
-	return S6Patcher.GetProgramVersion() .. S6Patcher.Version;
+	return S6Patcher.GetProgramVersion() .. " - S6Patcher v" .. S6Patcher.Version;
 end
 -- ************************************************************************************************************************************************************* --
 -- Sliderfix: Now correctly read from the Options.ini file and add new checkbox to start the game in window mode												 --
