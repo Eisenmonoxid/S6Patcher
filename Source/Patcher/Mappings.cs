@@ -19,6 +19,7 @@ namespace S6Patcher.Source.Patcher
             {"cbScriptBugFixes",    "SBF"},
             {"cbLimitedEdition",    "LME"},
             {"cbResolution",        "RES"},
+            {"cbCursorFixes",       "CUR"},
         };
 
         public Dictionary<uint, byte[]> GetMapping(List<string> Features)

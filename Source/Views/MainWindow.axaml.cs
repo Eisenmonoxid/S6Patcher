@@ -227,6 +227,7 @@ namespace S6Patcher.Source.Views
             {
                 Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbScriptBugFixes")); // Should always be applied
                 Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbLimitedEdition")); // Same here
+                Features.Add(Mappings.UIFeatures.GetValueOrDefault("cbCursorFixes"));    // And here
             }
             if (MainPatcher.GlobalID == execID.OV)
             {
