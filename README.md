@@ -7,7 +7,7 @@ An unofficial, simple application that fixes bugs and adds new features in the v
 ## Project Philosophy
 The Patcher is designed to improve the game while preserving its original experience. Its primary purpose is to fix bugs and introduce small quality-of-life improvements that make the game more enjoyable and convenient to play.
 
-The goal is **not** to fundamentally change or redesign gameplay mechanics or turn the game into something different. Instead, S6Patcher focuses on polishing the existing experience. Any additions should feel natural, unobtrusive, and consistent with the original game design.
+The goal is **not** to fundamentally change or redesign gameplay mechanics but rather focusing on polishing the existing experience. Any additions should feel natural and consistent with the original game design.
 
 ## Features
 Find a comprehensive list of all features in the [Features](https://github.com/Eisenmonoxid/S6Patcher/blob/master/Features/Features.md) file.
