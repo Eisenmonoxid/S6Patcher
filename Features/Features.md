@@ -49,14 +49,14 @@ This excerpt should highlight some of the key features of the S6Patcher. Find a 
 </p>
 
 ## All Versions: First Person Mode
-- A first person mode that enables you to walk through the game world. Can be enabled/disabled with the Z key.
+- A first person mode that enables you to walk through the game world. Can be toggled with the Z key.
 
 <p align="center">
   <img src="https://github.com/Eisenmonoxid/S6Patcher/blob/master/Features/FPS_Mode_Final.jpg?raw=true" width="60%" height="60%" alt="FPS"/>
 </p>
 
-## Original Release: Texture Resolution
-- The S6Patcher can restore the texture slider for entities and set a custom texture resolution for ground textures. The pictures show a comparison between unpatched and highest texture resolution. It is recommended to stay in the interval of 128 - 4096 for ground texture resolution.
+## All Versions: Texture Resolution
+- Can restore the texture slider for entities and set the highest texture resolution for ground textures. The pictures show a comparison between unpatched and highest texture resolution.
 
 <p align="center">
   <img src="https://github.com/Eisenmonoxid/S6Patcher/blob/master/Features/Textures_Low_Final.jpg?raw=true" width="35%" height="35%" alt="Textures_Low"/>
@@ -64,7 +64,7 @@ This excerpt should highlight some of the key features of the S6Patcher. Find a 
 </p>
 
 ## Original Release: Higher Resolutions
-- Two new resolutions are added in the ingame video options menu: 2K (2560x1440) and 4K (3840x2160).
+- The resolution cap has been removed and higher resolutions than Full HD are available like 2K (2560x1440) or 4K (3840x2160).
 
 <p align="center">
   <img src="https://github.com/Eisenmonoxid/S6Patcher/blob/master/Features/Resolution_Final.jpg?raw=true" width="40%" height="40%" alt="Resolution"/>
@@ -104,6 +104,8 @@ This excerpt should highlight some of the key features of the S6Patcher. Find a 
 - The `Large Address Aware` flag can be set, allowing the game to use more virtual memory.
 - The `Development Mode` can be activated. (Necessary for e.g. the LuaDebugger to work).
 - `ModLoader`: Makes it possible to mod the game without having to modify the existing game files (Sideloading).
+- The lua functions `Mouse.CursorSet(X, Y)`, `Mouse.CursorShow()` and `Mouse.CursorHide()` are now working correctly as intended.
+- The current patcher version can be retrieved ingame through the global and local lua script by accessing variable `S6Patcher.Version`.
 - The `PE Header file CheckSum` is now recalculated correctly. This should fix the issue with the game not starting on some systems.
 - Added an `Easy Debug` mode, which halts the main thread on boot up and allows to attach a debugger easily.
 - When pressing `SHIFT` when selecting all units, ammunition carts will now also be selected.
@@ -112,7 +114,7 @@ This excerpt should highlight some of the key features of the S6Patcher. Find a 
 - The tutorial marker is now capped at 30 frames preventing flickering.
 - Camera animations are now unlocked in their framerate and are running much smoother than before (e.g. Campaign Mission 01 Tutorial).
 - The default `documents folder path` (where the game stores savegames, options, profiles, etc.) can be changed to another directory.
-- Unpacking and packing archive files (.bba|.s6map|.s6xmap) is possible through the Patcher.
+- Unpacking and packing archive files (.bba|.s6map|.s6xmap|.s6savegame|.s6xsavegame) is possible through the Patcher.
 - Base Game campaign fixes:
   - Mission 16: The allied knights now have their correct names and entity types instead of Marcus.
   - Mission 03: 
