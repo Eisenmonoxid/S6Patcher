@@ -11,7 +11,10 @@ for i = 1, #S6Patcher.Options do S6Patcher[S6Patcher.Options[i]] = Options.GetIn
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 S6Patcher.IsUsermap = ((function(_param) return (type(_param) == "table" and _param[1] == 3) or _param == 3 end)(Framework.GetCurrentMapTypeAndCampaignName()));
 S6Patcher.DisableFeatures = S6Patcher.IsUsermap and not S6Patcher.FeaturesInUsermaps;
-GUI.SendScriptCommand("S6Patcher = S6Patcher or {}; S6Patcher.DisableFeatures = " .. S6Patcher.DisableFeatures);
+
+do
+	GUI.SendScriptCommand("S6Patcher = S6Patcher or {}; S6Patcher.DisableFeatures = " .. tostring(S6Patcher.DisableFeatures));
+end
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 StartSimpleJobEx(function()
 	local Time = Framework.GetTimeMs();
