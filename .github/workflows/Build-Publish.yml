@@ -121,36 +121,13 @@ jobs:
           tar -xJf upx.tar.xz "${archive}/upx"
           sudo install "${archive}/upx" /usr/local/bin/upx
 
-      - name: Compress native binaries with UPX (Windows)
+      - name: Compress executable with UPX (Windows)
         if: matrix.os == 'windows-latest'
-        run: |
-          $publishPath = "publish/${{ matrix.displayName }}"
-          $binaries = @(Get-ChildItem -Path $publishPath -Recurse -File | Where-Object { $_.Extension -in @(".exe", ".dll") })
-          if ($binaries.Count -eq 0) {
-            throw "No executable or DLL files found in $publishPath"
-          }
-          foreach ($binary in $binaries) {
-            & upx --best $binary.FullName
-            if ($LASTEXITCODE -ne 0) {
-              throw "UPX failed for $($binary.FullName)"
-            }
-          }
+        run: upx --best "publish/${{ matrix.displayName }}/S6Patcher.exe"
 
-      - name: Compress native binaries with UPX (Linux)
+      - name: Compress executable with UPX (Linux)
         if: matrix.os == 'ubuntu-latest'
-        run: |
-          publish_path="publish/${{ matrix.displayName }}"
-          compressed=0
-          while IFS= read -r -d '' file; do
-            if file --brief "$file" | grep --quiet '^ELF'; then
-              upx --best "$file"
-              compressed=$((compressed + 1))
-            fi
-          done < <(find "$publish_path" -type f -print0)
-          if [ "$compressed" -eq 0 ]; then
-            echo "No ELF binaries found in $publish_path" >&2
-            exit 1
-          fi
+        run: upx --best "publish/${{ matrix.displayName }}/S6Patcher"
 
       - name: Include licenses
         shell: bash
