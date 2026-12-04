@@ -13,9 +13,14 @@ jobs:
   compile-user-scripts:
     name: Compile game scripts
     runs-on: ubuntu-latest
+    outputs:
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
 
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: master
+          fetch-depth: 0
 
       - name: Install 32-bit Lua 5.1
         run: |
@@ -26,13 +31,19 @@ jobs:
       - name: Compile Lua bytecode
         run: lua5.1 Build/CompileUserScripts.lua
 
-      - name: Upload compiled scripts
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: CompiledScripts
-          path: |
-            Resources/Scripts/EMXBinData.s6patcher
+      - name: Commit compiled Lua scripts
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            Resources/Scripts/EMXBinData.s6patcher \
             Resources/Scripts/UserScriptLocal.lua
+          if ! git diff --cached --quiet; then
+            git commit -m "Update compiled Lua scripts"
+            git push origin HEAD:master
+          fi
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build for ${{ matrix.displayName }}
@@ -54,16 +65,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          ref: ${{ needs.compile-user-scripts.outputs.commit_sha }}
           fetch-depth: 0
           submodules: recursive
 
-      - name: Download Lua bytecode
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: CompiledScripts
-          path: Resources/Scripts
-
-      - name: Verify downloaded Lua bytecode
+      - name: Verify compiled Lua bytecode
         shell: bash
         run: |
           expected_header=1b4c75615100010404040800
@@ -96,21 +102,55 @@ jobs:
 
       - name: Install UPX (Windows)
         if: matrix.os == 'windows-latest'
-        run: choco install upx --yes --no-progress
+        run: |
+          $version = (Invoke-RestMethod -Uri "https://api.github.com/repos/upx/upx/releases/latest").tag_name.TrimStart("v")
+          $archive = "upx-$version-win64"
+          $zipPath = Join-Path $env:RUNNER_TEMP "$archive.zip"
+          Invoke-WebRequest -Uri "https://github.com/upx/upx/releases/download/v$version/$archive.zip" -OutFile $zipPath
+          Expand-Archive -Path $zipPath -DestinationPath $env:RUNNER_TEMP -Force
+          Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $env:RUNNER_TEMP $archive)
 
       - name: Install UPX (Linux)
         if: matrix.os == 'ubuntu-latest'
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends upx-ucl
+          version=$(curl --fail --silent --show-error https://api.github.com/repos/upx/upx/releases/latest | jq --raw-output --exit-status '.tag_name | ltrimstr("v")')
+          archive="upx-${version}-amd64_linux"
+          curl --fail --silent --show-error --location \
+            "https://github.com/upx/upx/releases/download/v${version}/${archive}.tar.xz" \
+            --output upx.tar.xz
+          tar -xJf upx.tar.xz "${archive}/upx"
+          sudo install "${archive}/upx" /usr/local/bin/upx
 
-      - name: Compress executable with UPX (Windows)
+      - name: Compress native binaries with UPX (Windows)
         if: matrix.os == 'windows-latest'
-        run: upx --best "publish/${{ matrix.displayName }}/S6Patcher.exe"
+        run: |
+          $publishPath = "publish/${{ matrix.displayName }}"
+          $binaries = @(Get-ChildItem -Path $publishPath -Recurse -File | Where-Object { $_.Extension -in @(".exe", ".dll") })
+          if ($binaries.Count -eq 0) {
+            throw "No executable or DLL files found in $publishPath"
+          }
+          foreach ($binary in $binaries) {
+            & upx --best $binary.FullName
+            if ($LASTEXITCODE -ne 0) {
+              throw "UPX failed for $($binary.FullName)"
+            }
+          }
 
-      - name: Compress executable with UPX (Linux)
+      - name: Compress native binaries with UPX (Linux)
         if: matrix.os == 'ubuntu-latest'
-        run: upx-ucl --best "publish/${{ matrix.displayName }}/S6Patcher"
+        run: |
+          publish_path="publish/${{ matrix.displayName }}"
+          compressed=0
+          while IFS= read -r -d '' file; do
+            if file --brief "$file" | grep --quiet '^ELF'; then
+              upx --best "$file"
+              compressed=$((compressed + 1))
+            fi
+          done < <(find "$publish_path" -type f -print0)
+          if [ "$compressed" -eq 0 ]; then
+            echo "No ELF binaries found in $publish_path" >&2
+            exit 1
+          fi
 
       - name: Include licenses
         shell: bash

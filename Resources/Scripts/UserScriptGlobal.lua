@@ -156,25 +156,27 @@ end)();
 -- ************************************************************************************************************************************************************* --
 -- Fix Bandit Fireplace crashing the game																										  				 --
 -- ************************************************************************************************************************************************************* --
-if S6Patcher.ActivateFireplaceforBanditPack == nil then
-	S6Patcher.ActivateFireplaceforBanditPack = ActivateFireplaceforBanditPack;
-end
-ActivateFireplaceforBanditPack = function(_CampID)
-	S6Patcher.CreateEntityOverride = Logic.CreateEntity;
-	Logic.CreateEntity = Logic.CreateEntityOnUnblockedLand;
-	local Result = S6Patcher.ActivateFireplaceforBanditPack(_CampID);
-	Logic.CreateEntity = S6Patcher.CreateEntityOverride;
-	return Result;
-end
-if S6Patcher.DisableFireplaceforBanditPack == nil then
-	S6Patcher.DisableFireplaceforBanditPack = DisableFireplaceforBanditPack;
-end
-DisableFireplaceforBanditPack = function(_CampID)
-	S6Patcher.CreateEntityOverride = Logic.CreateEntity;
-	Logic.CreateEntity = Logic.CreateEntityOnUnblockedLand;
-	local Result = S6Patcher.DisableFireplaceforBanditPack(_CampID);
-	Logic.CreateEntity = S6Patcher.CreateEntityOverride;
-	return Result;
+if not S6Patcher.DisableFeatures then
+	if S6Patcher.ActivateFireplaceforBanditPack == nil then
+		S6Patcher.ActivateFireplaceforBanditPack = ActivateFireplaceforBanditPack;
+	end
+	ActivateFireplaceforBanditPack = function(_CampID)
+		S6Patcher.CreateEntityOverride = Logic.CreateEntity;
+		Logic.CreateEntity = Logic.CreateEntityOnUnblockedLand;
+		local Result = S6Patcher.ActivateFireplaceforBanditPack(_CampID);
+		Logic.CreateEntity = S6Patcher.CreateEntityOverride;
+		return Result;
+	end
+	if S6Patcher.DisableFireplaceforBanditPack == nil then
+		S6Patcher.DisableFireplaceforBanditPack = DisableFireplaceforBanditPack;
+	end
+	DisableFireplaceforBanditPack = function(_CampID)
+		S6Patcher.CreateEntityOverride = Logic.CreateEntity;
+		Logic.CreateEntity = Logic.CreateEntityOnUnblockedLand;
+		local Result = S6Patcher.DisableFireplaceforBanditPack(_CampID);
+		Logic.CreateEntity = S6Patcher.CreateEntityOverride;
+		return Result;
+	end
 end
 -- ************************************************************************************************************************************************************* --
 -- Special Knight Abilities																										 								 --

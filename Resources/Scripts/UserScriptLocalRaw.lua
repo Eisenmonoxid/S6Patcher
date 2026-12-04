@@ -11,6 +11,7 @@ for i = 1, #S6Patcher.Options do S6Patcher[S6Patcher.Options[i]] = Options.GetIn
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 S6Patcher.IsUsermap = ((function(_param) return (type(_param) == "table" and _param[1] == 3) or _param == 3 end)(Framework.GetCurrentMapTypeAndCampaignName()));
 S6Patcher.DisableFeatures = S6Patcher.IsUsermap and not S6Patcher.FeaturesInUsermaps;
+GUI.SendScriptCommand("S6Patcher = S6Patcher or {}; S6Patcher.DisableFeatures = " .. S6Patcher.DisableFeatures);
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 StartSimpleJobEx(function()
 	local Time = Framework.GetTimeMs();
@@ -476,7 +477,7 @@ end
 GameCallback_GUI_SelectionChanged = function(_Source)
 	S6Patcher.GameCallback_GUI_SelectionChanged(_Source);
 
-	if S6Patcher.UseSingleStop or S6Patcher.UseDowngrade then
+	if not S6Patcher.DisableFeatures and (S6Patcher.UseSingleStop or S6Patcher.UseDowngrade) then
 		XGUIEng.ShowWidget("/InGame/Root/Normal/BuildingButtons/GateAutoToggle", 1); -- Unused in the game
 		XGUIEng.ShowWidget("/InGame/Root/Normal/BuildingButtons/GateOpenClose", 1); -- Unused in the game
 	end

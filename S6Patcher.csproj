@@ -10,12 +10,11 @@
     <ApplicationIcon>Resources\favicon.ico</ApplicationIcon>
     <NoWin32Manifest>True</NoWin32Manifest>
     <ImplicitUsings>disable</ImplicitUsings>
-    <AssemblyVersion>9.1.0.0</AssemblyVersion>
-    <FileVersion>9.1.0.0</FileVersion>
-    <Company>Eisenmonoxid</Company>
+    <AssemblyVersion>9.2.0.0</AssemblyVersion>
+    <FileVersion>9.2.0.0</FileVersion>
     <Copyright>Eisenmonoxid</Copyright>
     <Title>S6Patcher</Title>
-    <Version>9.1</Version>
+    <Version>9.2</Version>
     <Authors>Eisenmonoxid</Authors>
     <Product>github.com/Eisenmonoxid/S6Patcher</Product>
     <RepositoryUrl>github.com/Eisenmonoxid/S6Patcher</RepositoryUrl>
