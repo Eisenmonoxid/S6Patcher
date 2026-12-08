@@ -10,8 +10,8 @@
     <ApplicationIcon>Resources\favicon.ico</ApplicationIcon>
     <NoWin32Manifest>True</NoWin32Manifest>
     <ImplicitUsings>disable</ImplicitUsings>
-    <AssemblyVersion>9.2.0.0</AssemblyVersion>
-    <FileVersion>9.2.0.0</FileVersion>
+    <AssemblyVersion>9.2.0.1</AssemblyVersion>
+    <FileVersion>9.2.0.1</FileVersion>
     <Copyright>Eisenmonoxid</Copyright>
     <Title>S6Patcher</Title>
     <Version>9.2</Version>
