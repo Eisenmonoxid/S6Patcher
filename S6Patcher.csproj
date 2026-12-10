@@ -10,8 +10,8 @@
     <ApplicationIcon>Resources\favicon.ico</ApplicationIcon>
     <NoWin32Manifest>True</NoWin32Manifest>
     <ImplicitUsings>disable</ImplicitUsings>
-    <AssemblyVersion>9.2.0.1</AssemblyVersion>
-    <FileVersion>9.2.0.1</FileVersion>
+    <AssemblyVersion>9.2.0.2</AssemblyVersion>
+    <FileVersion>9.2.0.2</FileVersion>
     <Copyright>Eisenmonoxid</Copyright>
     <Title>S6Patcher</Title>
     <Version>9.2</Version>
@@ -76,7 +76,7 @@
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />
     <PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
-    <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
+    <PackageReference Include="System.IO.Hashing" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

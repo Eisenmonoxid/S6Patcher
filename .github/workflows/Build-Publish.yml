@@ -129,12 +129,19 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: upx --best "publish/${{ matrix.displayName }}/S6Patcher"
 
-      - name: Include licenses
+      - name: Bundle licenses
         shell: bash
         run: |
-          mkdir -p "publish/${{ matrix.displayName }}/Licenses"
-          cp -R Licenses/. "publish/${{ matrix.displayName }}/Licenses/"
-          cp LICENSE.txt "publish/${{ matrix.displayName }}/Licenses/S6Patcher.txt"
+          publish_dir="publish/${{ matrix.displayName }}"
+          third_party_licenses="$publish_dir/THIRD-PARTY-LICENSES.TXT"
+
+          while IFS= read -r -d '' license_file; do
+            printf '%s\n\n' "----- ${license_file#Licenses/} -----"
+            cat "$license_file"
+            printf '\n'
+          done < <(find Licenses -type f -print0 | sort -z) > "$third_party_licenses"
+
+          cp LICENSE.txt "$publish_dir/LICENSE.txt"
 
       - name: Create ZIP (Windows)
         if: matrix.os == 'windows-latest'
