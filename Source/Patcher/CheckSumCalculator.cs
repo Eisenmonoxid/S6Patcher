@@ -13,7 +13,7 @@ namespace S6Patcher.Source.Patcher
         private static extern int CheckSumMappedFile(SafeMemoryMappedViewHandle BaseAddress, uint FileLength,
             ref uint HeaderSum, ref uint CheckSum);
 
-        private uint UpdatePEHeaderFileCheckSum(string Path, long Size)
+        private static uint UpdatePEHeaderFileCheckSum(string Path, long Size)
         {
             Logger.Instance.Log("Called.");
 

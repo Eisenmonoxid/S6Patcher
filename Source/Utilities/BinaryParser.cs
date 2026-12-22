@@ -63,7 +63,7 @@ namespace S6Patcher.Source.Utilities
             }
         }
 
-        private MemoryStream GetDecompressedStream(Stream BinaryStream)
+        private static MemoryStream GetDecompressedStream(Stream BinaryStream)
         {
             BinaryStream.Seek(0, SeekOrigin.Begin);
 

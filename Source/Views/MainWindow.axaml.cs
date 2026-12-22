@@ -75,7 +75,7 @@ namespace S6Patcher.Source.Views
                 "Found Game Installation in Path:\n" + RegistryPath + "\n\nUse this Path?");
             if (Result)
             {
-                await InitializePatcher(IOFileHandler.Instance.IsPlayLauncherExecutable(RegistryPath));
+                await InitializePatcher(IOFileHandler.IsPlayLauncherExecutable(RegistryPath));
             }
         }
 
@@ -163,7 +163,7 @@ namespace S6Patcher.Source.Views
                 return;
             }
 
-            Path = IOFileHandler.Instance.IsPlayLauncherExecutable(Path);
+            Path = IOFileHandler.IsPlayLauncherExecutable(Path);
             await InitializePatcher(Path);
         }
 

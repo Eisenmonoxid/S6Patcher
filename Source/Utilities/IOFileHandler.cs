@@ -45,7 +45,7 @@ namespace S6Patcher.Source.Utilities
             }
         }
 
-        public string IsPlayLauncherExecutable(string Filepath)
+        public static string IsPlayLauncherExecutable(string Filepath)
         {
             string CurrentPath = Path.GetFileNameWithoutExtension(Filepath);
             if (!CurrentPath.StartsWith("Play")) {return Filepath;};
@@ -131,7 +131,7 @@ namespace S6Patcher.Source.Utilities
             return Path.Combine(GetRootDirectory(Filepath, Depth), "modloader");
         }
 
-        private string GetRootDirectory(string Filepath, uint Depth)
+        private static string GetRootDirectory(string Filepath, uint Depth)
         {
             DirectoryInfo Info = new(Path.GetDirectoryName(Filepath));
             for (; Depth > 0; Depth--)

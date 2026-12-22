@@ -202,7 +202,7 @@ namespace S6Patcher.Source.Patcher
                 BBAArchiveFile ArchiveFile;
                 try
                 {
-                    ArchiveFile = new(ArchiveFileStream, true);
+                    ArchiveFile = new(ArchiveFileStream, true, string.Empty);
                 }
                 catch
                 {
@@ -211,18 +211,19 @@ namespace S6Patcher.Source.Patcher
                     Logger.Instance.Log($"Could NOT parse archive file {Element.Key}. Skipping ...");
                     continue;
                 }
-                
-                foreach (ModLoaderFile MLF in Element.Value)
+
+                Parallel.ForEach(Element.Value, MLF =>
                 {
                     ReadOnlySpan<byte> Data = ArchiveFile.GetFileDataByDataEntryName(MLF.Name);
                     if (Data.IsEmpty)
                     {
                         ErrorTracking.Increment();
                         Logger.Instance.Log($"Could NOT parse data from archive file {Element.Key}.");
+                        return;
                     }
 
                     MLF.Data = Data.ToArray();
-                }
+                });
 
                 IOFileHandler.Instance.CloseStream(ArchiveFileStream);
             }

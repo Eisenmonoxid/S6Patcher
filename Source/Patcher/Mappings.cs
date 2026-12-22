@@ -76,7 +76,7 @@ namespace S6Patcher.Source.Patcher
         public Dictionary<uint, byte[]> GetEasyDebugMapping() => _Parser.ParseBinaryWrapper(_ID, "EDG");
         public Dictionary<uint, byte[]> GetModloaderMapping() => _Parser.ParseBinaryWrapper(_ID, "MDL");
 
-        private void UpdateMappingValueAtIndex(Dictionary<uint, byte[]> Mapping, byte Value, byte[] Replacement)
+        private static void UpdateMappingValueAtIndex(Dictionary<uint, byte[]> Mapping, byte Value, byte[] Replacement)
         {
             uint Key = Mapping.FirstOrDefault(Element => Element.Value[0] == Value).Key;
             Mapping[Key] = Replacement;

@@ -49,7 +49,7 @@ namespace S6Patcher.Source.Patcher
             BBAArchiveFile ArchiveFile;
             try
             {
-                ArchiveFile = new(ArchiveFileStream, !IsMap);
+                ArchiveFile = new(ArchiveFileStream, !IsMap, OutputDirectoryPath);
             }
             catch
             {
@@ -58,7 +58,7 @@ namespace S6Patcher.Source.Patcher
                 return false;
             }
 
-            ArchiveFile.UnpackAllDataEntriesFromArchive(OutputDirectoryPath);
+            ArchiveFile.UnpackAllDataEntriesFromArchive();
             IOFileHandler.Instance.CloseStream(ArchiveFileStream);
             return true;
         }

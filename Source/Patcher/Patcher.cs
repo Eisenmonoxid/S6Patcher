@@ -64,7 +64,7 @@ namespace S6Patcher.Source.Patcher
             Logger.Instance.Log("ID: " + GlobalID.ToString() + ", Stream: " + GlobalStream.Name);
         }
 
-        private FileStream OpenExecutableFile(string ExecutablePath)
+        private static FileStream OpenExecutableFile(string ExecutablePath)
         {
             if (!Backup.Create(ExecutablePath))
             {
@@ -159,7 +159,7 @@ namespace S6Patcher.Source.Patcher
             }
         }
 
-        public void SetEntryInOptionsFile(string Entry, bool Checked) => 
+        public static void SetEntryInOptionsFile(string Entry, bool Checked) => 
             IOFileHandler.Instance.UpdateEntryInOptionsFile("[S6Patcher]", Entry, (Checked ? 1U : 0U).ToString());
         public void SetEasyDebug() => WriteMappingToFile(GlobalMappings.GetEasyDebugMapping());
 
