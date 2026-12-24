@@ -163,7 +163,7 @@ namespace S6Patcher.Source.Patcher
             IOFileHandler.Instance.UpdateEntryInOptionsFile("[S6Patcher]", Entry, (Checked ? 1U : 0U).ToString());
         public void SetEasyDebug() => WriteMappingToFile(GlobalMappings.GetEasyDebugMapping());
 
-        public async Task WriteScriptFilesToFolder()
+        public void WriteScriptFilesToFolder()
         {
             WriteMappingToFile(GlobalMappings.GetScriptFileMapping());
             foreach (var Element in Utility.ScriptFeatures)
@@ -171,7 +171,7 @@ namespace S6Patcher.Source.Patcher
                 SetEntryInOptionsFile(Element.Key, Element.Value);
             }
 
-            await UserScriptHandler.Instance.CreateUserScriptFiles();
+            UserScriptHandler.Instance.WriteUserScriptFiles();
         }
 
         private void WriteMappingToFile(Dictionary<UInt32, byte[]> Mapping)

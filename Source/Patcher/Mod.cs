@@ -407,7 +407,7 @@ namespace S6Patcher.Source.Patcher
         }
 
         private async Task<bool> WriteModifiedFileToFolder(byte[] FileContent, FileDataEntry Entry, string CurrentFile, string SanitizedFilePath, 
-            bool UseModLoaderPath,System.Threading.CancellationToken CT)
+            bool UseModLoaderPath, System.Threading.CancellationToken CT)
         {
             if (Entry.IsDataFile)
             {

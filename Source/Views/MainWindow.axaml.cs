@@ -247,7 +247,9 @@ namespace S6Patcher.Source.Views
             bool UseBugfixMod = cbBugfixModInstallation.IsChecked == true;
             bool UseModLoader = MainPatcher.GlobalID != execID.ED;
             bool UseGameplayModification = cbModding.IsChecked == true;
-            Task Completed = Task.WhenAll(PatcherScriptFilesWrapper(), PatcherModLoaderWrapper(UseBugfixMod, UseModLoader, UseGameplayModification));
+
+            PatcherScriptFilesWrapper();
+            await PatcherModLoaderWrapper(UseBugfixMod, UseModLoader, UseGameplayModification);
 
             MainPatcher.PatchByControlFeatures(GetFeatures());
             if (cbHighTextures.IsChecked == true && MainPatcher.GlobalID != execID.ED)
@@ -271,16 +273,14 @@ namespace S6Patcher.Source.Views
             {
                 MainPatcher.SetEasyDebug();
             }
-            if (cbFolderPath.IsChecked == true && !string.IsNullOrEmpty(txtFolderPath.Text))
-            {
-                MainPatcher.SetDocumentsFolderPath(txtFolderPath.Text);
-            }
             if (MainPatcher.GlobalID != execID.ED)
             {
                 MainPatcher.SetVersionInformation(Utility.GetApplicationVersion()[..3]);
             }
-
-            await Completed;
+            if (cbFolderPath.IsChecked == true && !string.IsNullOrEmpty(txtFolderPath.Text))
+            {
+                MainPatcher.SetDocumentsFolderPath(txtFolderPath.Text); // HAS to happen after ModLoader was written in both HEs!
+            }
         }
 
         private async Task PatcherModLoaderWrapper(bool ModInstallation, bool UseModLoader, bool UseGamelayModification)
@@ -291,11 +291,11 @@ namespace S6Patcher.Source.Views
             }
         }
 
-        private async Task PatcherScriptFilesWrapper()
+        private void PatcherScriptFilesWrapper()
         {
             if (MainPatcher.GlobalID != execID.ED)
             {
-                await MainPatcher.WriteScriptFilesToFolder();
+                MainPatcher.WriteScriptFilesToFolder();
             }
         }
 
