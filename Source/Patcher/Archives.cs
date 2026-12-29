@@ -58,8 +58,20 @@ namespace S6Patcher.Source.Patcher
                 return false;
             }
 
-            ArchiveFile.UnpackAllDataEntriesFromArchive();
-            IOFileHandler.Instance.CloseStream(ArchiveFileStream);
+            try
+            {
+                ArchiveFile.UnpackAllDataEntriesFromArchive();
+            }
+            catch (Exception ex)
+            {
+                Logger.Instance.Log(ex.ToString());
+                return false;
+            }
+            finally
+            {
+                IOFileHandler.Instance.CloseStream(ArchiveFileStream);
+            }
+            
             return true;
         }
 
