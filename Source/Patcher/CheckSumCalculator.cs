@@ -36,7 +36,7 @@ namespace S6Patcher.Source.Patcher
             return CheckSum;
         }
 
-        public void WritePEHeaderFileCheckSum(string Path, long Size)
+        public static void WritePEHeaderFileCheckSum(string Path, long Size)
         {
             uint CheckSum = UpdatePEHeaderFileCheckSum(Path, Size);
             if (CheckSum == 0)

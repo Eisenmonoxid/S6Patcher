@@ -125,7 +125,7 @@ namespace S6Patcher.Source.Utilities
             }
         }
 
-        public string GetModLoaderDirectory(execID ID, string Filepath)
+        public static string GetModLoaderDirectory(execID ID, string Filepath)
         {
             uint Depth = ID == execID.OV ? 2U : 3U;
             return Path.Combine(GetRootDirectory(Filepath, Depth), "modloader");
@@ -143,7 +143,7 @@ namespace S6Patcher.Source.Utilities
             return Info.FullName;
         }
 
-        public string GetGameDataDirectory(execID ID, string Filepath, bool IsExtra1)
+        public static string GetGameDataDirectory(execID ID, string Filepath, bool IsExtra1)
         {
             uint Depth = ID == execID.OV ? 2U : 3U;
             if (Depth == 2U)

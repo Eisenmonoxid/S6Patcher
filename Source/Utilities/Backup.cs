@@ -59,7 +59,7 @@ namespace S6Patcher.Source.Utilities
             bool KeepModFiles = await AskForModDeletion();
             if (!KeepModFiles && GlobalID != execID.NONE)
             {
-                string ModLoaderPath = IOFileHandler.Instance.GetModLoaderDirectory(GlobalID, Path);
+                string ModLoaderPath = IOFileHandler.GetModLoaderDirectory(GlobalID, Path);
                 if (Directory.Exists(ModLoaderPath))
                 {
                     try

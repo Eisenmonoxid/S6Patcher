@@ -4,7 +4,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
-using S6Patcher.Properties;
 
 namespace S6Patcher.Source.Utilities
 {

@@ -37,10 +37,9 @@ namespace S6Patcher.Source.Patcher
         public Dictionary<uint, byte[]> GetVersionMapping(string Version)
         {
             Dictionary<uint, byte[]> Mapping = _Parser.ParseBinaryWrapper(_ID, "VER");
-            byte[] VersionBytes = Encoding.ASCII.GetBytes(Version + "\0");
             byte[] Placeholder = [0xCC, 0xCC, 0xCC, 0xCC];
             KeyValuePair<uint, byte[]> VersionEntry = Mapping.FirstOrDefault(Element => Element.Value.SequenceEqual(Placeholder));
-            Mapping[VersionEntry.Key] = VersionBytes;
+            Mapping[VersionEntry.Key] = Encoding.ASCII.GetBytes(Version + "\0");
             return Mapping;
         }
         

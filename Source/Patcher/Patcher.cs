@@ -222,7 +222,7 @@ namespace S6Patcher.Source.Patcher
 
             if (FinishWithPEHeader)
             {
-                new CheckSumCalculator().WritePEHeaderFileCheckSum(Name, Size);
+                CheckSumCalculator.WritePEHeaderFileCheckSum(Name, Size);
             }
         }
     }

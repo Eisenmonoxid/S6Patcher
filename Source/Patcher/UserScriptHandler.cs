@@ -1,4 +1,5 @@
-﻿using S6Patcher.Properties;
+﻿using Microsoft.Win32.SafeHandles;
+using S6Patcher.Properties;
 using S6Patcher.Source.Utilities;
 using System;
 using System.Collections.Generic;
@@ -40,7 +41,26 @@ namespace S6Patcher.Source.Patcher
                     Parallel.ForEach(Scripts, Element =>
                     {
                         string FilePath = Path.Combine(CurrentPath, Element.Key);
-                        File.WriteAllBytes(FilePath, Element.Value);
+                        SafeFileHandle Handle = File.OpenHandle(FilePath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+                        try
+                        {
+                            RandomAccess.Write(Handle, Element.Value, 0x0);
+                            RandomAccess.SetLength(Handle, Element.Value.Length);
+                        }
+                        catch (Exception ex)
+                        {
+                            Logger.Instance.Log(ex.ToString());
+                            ErrorTracking.Increment();
+                            return;
+                        }
+                        finally
+                        {
+                            if (!Handle.IsClosed)
+                            {
+                                Handle.Dispose();
+                            }
+                        }
+
                         Logger.Instance.Log("Wrote ScriptFile named " + Element.Key + " to " + CurrentPath);
                     });
                 }

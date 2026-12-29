@@ -30,13 +30,13 @@ namespace S6Patcher.Source.Patcher
         }
 
         private readonly List<FileDataEntry> GlobalFileDataMappings = [];
-        private readonly string GlobalDestinationDirectoryPath = IOFileHandler.Instance.GetModLoaderDirectory(GlobalID, GlobalStreamName);
-        private readonly string GlobalBaseGameDataDirectoryPath = IOFileHandler.Instance.GetGameDataDirectory(GlobalID, GlobalStreamName, false);
-        private readonly string GlobalExtra1GameDataDirectoryPath = IOFileHandler.Instance.GetGameDataDirectory(GlobalID, GlobalStreamName, true);
-        private readonly string ArchiveFilePath = Path.Combine(IOFileHandler.Instance.GetModLoaderDirectory(GlobalID, GlobalStreamName), "shr");
-        private readonly string ArchiveFilePathModloader = Path.Combine(IOFileHandler.Instance.GetModLoaderDirectory(GlobalID, GlobalStreamName), "shr");
-        private readonly string ArchiveFilePathBase = Path.Combine(IOFileHandler.Instance.GetModLoaderDirectory(GlobalID, GlobalStreamName), "base");
-        private readonly string ArchiveFilePathExtra1 = Path.Combine(IOFileHandler.Instance.GetModLoaderDirectory(GlobalID, GlobalStreamName), "extra1");
+        private readonly string GlobalDestinationDirectoryPath = IOFileHandler.GetModLoaderDirectory(GlobalID, GlobalStreamName);
+        private readonly string GlobalBaseGameDataDirectoryPath = IOFileHandler.GetGameDataDirectory(GlobalID, GlobalStreamName, false);
+        private readonly string GlobalExtra1GameDataDirectoryPath = IOFileHandler.GetGameDataDirectory(GlobalID, GlobalStreamName, true);
+        private readonly string ArchiveFilePath = Path.Combine(IOFileHandler.GetModLoaderDirectory(GlobalID, GlobalStreamName), "shr");
+        private readonly string ArchiveFilePathModloader = Path.Combine(IOFileHandler.GetModLoaderDirectory(GlobalID, GlobalStreamName), "shr");
+        private readonly string ArchiveFilePathBase = Path.Combine(IOFileHandler.GetModLoaderDirectory(GlobalID, GlobalStreamName), "base");
+        private readonly string ArchiveFilePathExtra1 = Path.Combine(IOFileHandler.GetModLoaderDirectory(GlobalID, GlobalStreamName), "extra1");
         private const string ArchiveFileName = "mod.bba";
         public event Action<string> ShowMessage;
 
