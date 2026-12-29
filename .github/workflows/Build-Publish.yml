@@ -186,7 +186,7 @@ jobs:
           echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
       - name: Create Release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ steps.version.outputs.version }}
